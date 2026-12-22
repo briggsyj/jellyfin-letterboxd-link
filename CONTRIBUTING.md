@@ -103,3 +103,17 @@ Publishing a GitHub Release builds the plugin with
 
 By contributing, you agree your changes are licensed under the project's
 [GPL-3.0 license](LICENSE).
+
+## Jellyfin 10.11 maintenance branch
+
+This is the `jellyfin-10.11` branch: a maintenance line for Jellyfin 10.11
+servers (net9.0, `targetAbi: 10.11.0.0`). `main` targets Jellyfin 12.x.
+
+- It builds against the oldest 10.11 release (`JellyfinVersion` in
+  `Directory.Build.props`), so it only uses APIs every 10.11 server has. CI also
+  tests the newest 10.11 release.
+- Cut 10.11 patch releases from this branch as `1.5.x` (e.g. `1.5.1`, with the
+  release's target branch set to `jellyfin-10.11`). They must stay below the
+  12.x line's versions. The repository manifest keeps every release, and each
+  server installs the highest version whose `targetAbi` it satisfies.
+- Backport fixes from `main` only if they don't need 12.x-only APIs.

@@ -24,7 +24,7 @@ detail page and movie list view (★ icon)
 
 ## Requirements
 
-- Jellyfin server ≥ **10.11.x**
+- Jellyfin server **10.11.x** (for Jellyfin 12.x, use the release built from `main`)
 - The [File Transformation](https://github.com/IAmParadox27/jellyfin-plugin-file-transformation)
   plugin, installed and enabled.
 

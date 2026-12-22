@@ -3,5 +3,9 @@
         <Version>1.0.0.0</Version>
         <AssemblyVersion>1.0.0.0</AssemblyVersion>
         <FileVersion>1.0.0.0</FileVersion>
+        <!-- Jellyfin.Controller/Jellyfin.Model version to build against: the oldest 10.11
+             release (build.yaml's targetAbi), so the plugin only uses APIs every 10.11
+             server has. CI also tests the newest 10.11 via -p:JellyfinVersion=... -->
+        <JellyfinVersion Condition="'$(JellyfinVersion)' == ''">10.11.0</JellyfinVersion>
     </PropertyGroup>
 </Project>

@@ -2,9 +2,9 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    branches: [jellyfin-10.11]
   pull_request:
-    branches: [main]
+    branches: [jellyfin-10.11]
   workflow_dispatch:
 
 permissions:
@@ -14,8 +14,13 @@ permissions:
 
 jobs:
   dotnet-test:
-    name: .NET build & test
+    name: .NET build & test (Jellyfin ${{ matrix.jellyfin }})
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        # Oldest 10.11 (the targetAbi) and newest 10.11 release. Add new 10.11.x releases here.
+        jellyfin: ['10.11.0', '10.11.11']
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -26,14 +31,14 @@ jobs:
           dotnet-version: '9.0.x'
 
       - name: Restore
-        run: dotnet restore
+        run: dotnet restore -p:JellyfinVersion=${{ matrix.jellyfin }}
 
       - name: Build
-        run: dotnet build --no-restore --configuration Release
+        run: dotnet build --no-restore --configuration Release -p:JellyfinVersion=${{ matrix.jellyfin }}
 
       - name: Test
         run: >
-          dotnet test --no-build --configuration Release
+          dotnet test --no-build --configuration Release -p:JellyfinVersion=${{ matrix.jellyfin }}
           --logger "trx;LogFileName=test-results.trx"
           --logger "console;verbosity=normal"
           --results-directory ./test-results
@@ -42,7 +47,7 @@ jobs:
         uses: dorny/test-reporter@a43b3a5f7366b97d083190328d2c652e1a8b6aa2 # v3.0.0
         if: ${{ !cancelled() }}
         with:
-          name: .NET Tests
+          name: .NET Tests (Jellyfin ${{ matrix.jellyfin }})
           path: 'test-results/*.trx'
           reporter: dotnet-trx
 
