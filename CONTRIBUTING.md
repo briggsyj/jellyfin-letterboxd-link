@@ -82,14 +82,19 @@ To try a change on a real server, `dotnet publish Jellyfin.Plugin.LetterboxdLink
 
 ### Jellyfin 10.11 support
 
-`main` targets Jellyfin 12.3 (net10.0, `Jellyfin.Controller`/`Jellyfin.Model` 12.3.0).
-The [`jellyfin-10.11`](../../tree/jellyfin-10.11) branch is a frozen snapshot of the
-last 10.11-targeted state (net9.0, packages pinned to 10.11.11, `build.yaml`
-`targetAbi: 10.11.0.0`) kept around so 10.11 users keep getting a working plugin.
-Cut any 10.11 patch releases from that branch; the plugin repository manifest
-accumulates versions across both, and each server only ever sees the
-highest version whose `targetAbi` it satisfies. Backport fixes there only if
-they don't depend on 12.3-only APIs.
+`main` supports every Jellyfin 12.x release (net10.0, `targetAbi: 12.0.0.0`). It builds
+against the oldest one (`JellyfinVersion` 12.0.0 in `Directory.Build.props`), so the
+plugin only uses APIs every 12.x server has, and CI builds and tests it against each
+12.x release. Add new 12.x releases to the matrix in `.github/workflows/ci.yml`.
+Dependabot doesn't bump the Jellyfin packages: raise `JellyfinVersion` and
+`targetAbi` together, and only when dropping support for older servers.
+
+The [`jellyfin-10.11`](../../tree/jellyfin-10.11) branch is the maintenance line for
+Jellyfin 10.11 (net9.0, `targetAbi: 10.11.0.0`). It starts from the `1.5.0` release,
+the last one built for 10.11. Cut 10.11 patch releases from that branch as `1.5.x`;
+the plugin repository manifest accumulates versions across both lines, and each
+server only ever sees the highest version whose `targetAbi` it satisfies. Backport
+fixes there only if they don't depend on 12.x-only APIs.
 
 ### Preparing for upcoming Jellyfin and File Transformation versions
 

@@ -3,14 +3,17 @@ updates:
   # .NET packages: Jellyfin.Controller/Jellyfin.Model (Jellyfin.Plugin.LetterboxdLink)
   # and the xunit/coverlet test dependencies (Jellyfin.Plugin.LetterboxdLink.Tests).
   #
-  # NOTE: PRs bumping Jellyfin.Controller/Jellyfin.Model need a manual check
-  # before merging - build.yaml's targetAbi/framework and this repo's
-  # TargetFramework may also need updating to match the new Jellyfin
-  # server version, they won't be changed automatically.
+  # Jellyfin.Controller/Jellyfin.Model are ignored: the plugin deliberately
+  # builds against the oldest supported Jellyfin (see JellyfinVersion in
+  # Directory.Build.props), and bumping them would silently drop support for
+  # older servers. CI and the upcoming-compat workflow test newer versions.
   - package-ecosystem: "nuget"
     directory: "/"
     schedule:
       interval: "weekly"
+    ignore:
+      - dependency-name: "Jellyfin.Controller"
+      - dependency-name: "Jellyfin.Model"
     groups:
       test-dependencies:
         patterns:

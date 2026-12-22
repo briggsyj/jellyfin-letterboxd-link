@@ -14,8 +14,13 @@ permissions:
 
 jobs:
   dotnet-test:
-    name: .NET build & test
+    name: .NET build & test (Jellyfin ${{ matrix.jellyfin }})
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        # Every Jellyfin 12.x release: 12.0.0 is the oldest supported (targetAbi). Add new ones here.
+        jellyfin: ['12.0.0', '12.1.0', '12.2.0', '12.3.0', '12.4.0']
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -26,14 +31,14 @@ jobs:
           dotnet-version: '10.0.x'
 
       - name: Restore
-        run: dotnet restore
+        run: dotnet restore -p:JellyfinVersion=${{ matrix.jellyfin }}
 
       - name: Build
-        run: dotnet build --no-restore --configuration Release
+        run: dotnet build --no-restore --configuration Release -p:JellyfinVersion=${{ matrix.jellyfin }}
 
       - name: Test
         run: >
-          dotnet test --no-build --configuration Release
+          dotnet test --no-build --configuration Release -p:JellyfinVersion=${{ matrix.jellyfin }}
           --logger "trx;LogFileName=test-results.trx"
           --logger "console;verbosity=normal"
           --results-directory ./test-results
@@ -42,7 +47,7 @@ jobs:
         uses: dorny/test-reporter@cfe4f467e06cc05e761e95598cef167f4cdde525 # v3.3.1
         if: ${{ !cancelled() }}
         with:
-          name: .NET Tests
+          name: .NET Tests (Jellyfin ${{ matrix.jellyfin }})
           path: 'test-results/*.trx'
           reporter: dotnet-trx
 
