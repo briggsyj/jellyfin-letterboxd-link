@@ -10,6 +10,14 @@
         "imageUrl": "https://briggsyj.github.io/jellyfin-letterboxd-link/letterboxd-link/manifest-banner.png",
         "versions": [
             {
+                "version": "2.1.0.0",
+                "changelog": "2.1.0.0 - Support every Jellyfin 12.x release (12.0 and newer), not only 12.3+. 2.0.0.0 - Target Jellyfin 12.3 (net10.0). Jellyfin 10.11.x users should stay on\n  the 1.x releases; see the jellyfin-10.11 branch for that build.\n1.0.0.0 - Initial release: adds a Letterboxd link button to movie detail pages.\n",
+                "targetAbi": "12.0.0.0",
+                "sourceUrl": "https://briggsyj.github.io/jellyfin-letterboxd-link/letterboxd-link/letterboxd-link_2.1.0.0.zip",
+                "checksum": "b5006b6b81b2c199d1c45b15edb5fd25",
+                "timestamp": "2026-12-22T06:25:18Z"
+            },
+            {
                 "version": "2.0.0.0",
                 "changelog": "2.0.0.0 - Target Jellyfin 12.3 (net10.0). Jellyfin 10.11.x users should stay on\n  the 1.x releases; see the jellyfin-10.11 branch for that build.\n1.0.0.0 - Initial release: adds a Letterboxd link button to movie detail pages.\n",
                 "targetAbi": "12.3.0.0",
