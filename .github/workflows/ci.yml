@@ -13,7 +13,7 @@ permissions:
   checks: write
 
 jobs:
-  dotnet-test:
+  dotnet-test-matrix:
     name: .NET build & test (Jellyfin ${{ matrix.jellyfin }})
     runs-on: ubuntu-latest
     strategy:
@@ -50,6 +50,20 @@ jobs:
           name: .NET Tests (Jellyfin ${{ matrix.jellyfin }})
           path: 'test-results/*.trx'
           reporter: dotnet-trx
+
+  # One stable check name for the branch ruleset's required status checks, so
+  # adding or removing Jellyfin versions in the matrix never changes it.
+  dotnet-test:
+    name: .NET build & test
+    needs: dotnet-test-matrix
+    if: ${{ always() }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require every Jellyfin version to pass
+        run: |
+          result='${{ needs.dotnet-test-matrix.result }}'
+          echo "Matrix result: $result"
+          [ "$result" = success ]
 
   script-test:
     name: Injected script tests
