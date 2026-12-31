@@ -44,7 +44,7 @@ jobs:
           --results-directory ./test-results
 
       - name: .NET test report
-        uses: dorny/test-reporter@cfe4f467e06cc05e761e95598cef167f4cdde525 # v3.3.1
+        uses: dorny/test-reporter@14de1c42f731ff496d1e7aab59552145f4d84f13 # v3.3.3
         if: ${{ !cancelled() }}
         with:
           name: .NET Tests (Jellyfin ${{ matrix.jellyfin }})
@@ -112,7 +112,7 @@ jobs:
           exit $test_exit_code
 
       - name: JS test report
-        uses: dorny/test-reporter@cfe4f467e06cc05e761e95598cef167f4cdde525 # v3.3.1
+        uses: dorny/test-reporter@14de1c42f731ff496d1e7aab59552145f4d84f13 # v3.3.3
         if: ${{ !cancelled() }}
         with:
           name: JS Tests
